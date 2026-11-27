@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Матвей Губанов — стажировка Linux/DevOps и бэкенд</title>
+<style>
+:root{--bg:#0d1320;--bg2:#141c2e;--ink:#e8edf7;--mute:#8e9bb5;--line:#26324b;--acc:#58d0ff;--warm:#ffb454;--ok:#4fe3a0;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1f4fa;--bg2:#e3e9f4;--ink:#101828;--mute:#51607d;--line:#c5cfe3;--acc:#0a6fa8;--warm:#b0620a;--ok:#0c8a58;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0d1320;--bg2:#141c2e;--ink:#e8edf7;--mute:#8e9bb5;--line:#26324b;--acc:#58d0ff;--warm:#ffb454;--ok:#4fe3a0;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden}
+#mesh{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav a{color:var(--mute);text-decoration:none;font-size:15px}nav a:hover,nav a:focus-visible{color:var(--ink)}
+nav b{margin-right:auto;font-weight:700;color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hero{padding:clamp(48px,10vw,110px) 0 40px}
+h1{font-size:clamp(38px,12vw,92px);overflow-wrap:anywhere;line-height:.98;margin:0 0 18px;letter-spacing:-.035em;font-weight:800}
+h1 span{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+h1 span:nth-child(2){animation-delay:.12s;color:transparent;-webkit-text-stroke:2px var(--ink)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) skewY(3deg)}}
+.role{font:600 clamp(15px,3.4vw,26px)/1.3 var(--mono);color:var(--acc);min-height:1.4em}
+.role i{display:inline-block;width:.6ch;height:1em;background:var(--acc);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:56ch;color:var(--mute);margin:18px 0 26px}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px}
+.stats div{font-size:15px;color:var(--mute)}.stats strong{display:block;font-size:40px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1.5px solid var(--acc);color:var(--ink);text-decoration:none;font-weight:600;background:transparent;font:inherit;font-weight:600;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.btn:hover{background:var(--acc);color:var(--bg);transform:translateY(-2px)}
+.btn.solid{background:var(--acc);color:var(--bg)}.btn.solid:hover{background:transparent;color:var(--ink)}
+section{padding:56px 0}
+h2{font-size:clamp(28px,5vw,42px);margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.term{background:#070b14;color:#d6e2f5;border:1px solid var(--line);border-radius:14px;font:14px/1.7 var(--mono);box-shadow:0 30px 70px -30px rgba(88,208,255,.35);transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
+.term header{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid #1d2840}
+.term header i{width:11px;height:11px;border-radius:50%;background:#33415e}.term header em{margin-left:auto;font-style:normal;color:#6f7f9e;font-size:12px}
+.term pre{margin:0;padding:16px 18px;min-height:250px;white-space:pre-wrap;word-break:break-word;font:inherit}
+.p{color:var(--ok)}.o{color:#8aa0c4}.w{color:var(--warm)}.c{color:var(--acc)}
+.cur{display:inline-block;width:.6ch;height:1.05em;background:#d6e2f5;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+.row{border-top:1px solid var(--line)}.row:last-child{border-bottom:1px solid var(--line)}
+.row>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:20px 4px;align-items:baseline}
+.row>button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.row h3{margin:0;font-size:clamp(21px,4vw,28px);letter-spacing:-.01em;transition:transform .3s,color .3s}
+.row>button:hover h3{transform:translateX(8px);color:var(--acc)}
+.row .tag{font:13px var(--mono);color:var(--mute)}
+.row .pl{grid-row:1/3;grid-column:2;font-size:28px;color:var(--acc);transition:transform .35s}
+.row[data-open="true"] .pl{transform:rotate(135deg)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.row[data-open="true"] .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}.body p{margin:0 4px 20px;color:var(--mute);max-width:64ch}.body ul{margin:0 4px 22px;padding-left:20px;color:var(--mute)}
+.skills{display:grid;gap:22px}
+.sk{display:grid;grid-template-columns:130px 1fr;gap:10px 18px;align-items:start}
+.sk h3{margin:3px 0 0;font-size:16px;color:var(--mute);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:5px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);font:14px var(--mono);transition:transform .2s,border-color .2s}
+.chip:hover{transform:translateY(-3px) rotate(-1.5deg);border-color:var(--acc)}
+.chip.learn{border-style:dashed;border-color:var(--warm);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--warm) 22%,transparent)}}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:24px;display:grid;gap:26px}
+.tl div{position:relative}.tl div::before{content:"";position:absolute;left:-31px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tl div.now::before{animation:pulse 2s infinite;background:var(--warm)}
+.tl h3{margin:0;font-size:19px}.tl p{margin:2px 0 0;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;margin:0 0 26px}.facts div{font-size:14px;color:var(--mute);border-left:2px solid var(--acc);padding-left:12px}.facts strong{display:block;font-size:26px;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}.ph{margin:34px 0 10px;font-size:20px}.prob{margin:0;padding-left:20px;color:var(--mute);display:grid;gap:6px;max-width:64ch}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+footer{padding:50px 0 70px;color:var(--mute);font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;transition:transform .35s;z-index:9}
+.toast.show{transform:translate(-50%,0)}
+:root[data-theme="light"]{--bg:#f1f4fa;--bg2:#e3e9f4;--ink:#101828;--mute:#51607d;--line:#c5cfe3;--acc:#0a6fa8;--warm:#b0620a;--ok:#0c8a58;color-scheme:light}
+.ctls{display:flex;gap:8px;flex:none}
+.ctl{font:600 13px var(--mono);color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:999px;min-width:40px;height:32px;padding:0 12px;cursor:pointer;transition:border-color .2s}
+.ctl:hover{border-color:var(--acc)}
+.vid{aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden;display:grid;place-items:center;text-align:center}
+.vid video,.vid iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.vid .slot{padding:24px;color:var(--mute);max-width:46ch}
+.vid .play{width:68px;height:68px;border-radius:50%;border:2px dashed var(--acc);margin:0 auto 14px;display:grid;place-items:center;color:var(--acc);font-size:26px;padding-left:4px}
+.vid .slot b{display:block;color:var(--ink);font-size:19px;margin-bottom:4px}
+.badges{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 32px}
+.bdg{display:flex;gap:12px;align-items:center;padding:10px 18px 10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+a.bdg:hover{border-color:var(--acc);transform:translateY(-2px)}
+.bdg svg{width:34px;height:34px;flex:none;color:var(--warm)}
+.bdg img{width:34px;height:34px;flex:none;object-fit:contain;border-radius:8px}
+.bdg b{display:block;font-size:15px;line-height:1.25}.bdg small{display:block;color:var(--mute);font:12px var(--mono)}
+@media (max-width:560px){.sk{grid-template-columns:1fr}h1{letter-spacing:-.03em}h1 span:nth-child(2){-webkit-text-stroke:1.5px var(--ink)}.role{min-height:2.7em}}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:0 4px 22px}.links .btn{padding:9px 18px;font-size:15px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="mesh" aria-hidden="true"></canvas>
+<nav><div class="wrap"><b>МГ</b><span class="ctls"><button class="ctl" id="lang" type="button">EN</button><button class="ctl" id="theme" type="button">☾</button></span><a href="#video">Видео</a><a href="#projects">Проекты</a><a href="#skills">Навыки</a><a href="#edu">Учёба</a><a href="#certs">Сертификаты</a><a href="#contact">Контакты</a></div></nav>
+
+<main class="wrap">
+<div class="hero">
+<h1><span>Матвей</span><span>Губанов</span></h1>
+<div class="role" id="role" aria-live="off"></div>
+<p class="lead">Студент колледжа, начинающий техник-программист. Ищу стажировку по Linux/DevOps или бэкенду.</p>
+<div class="stats">
+<div><strong data-n="6">0</strong>проектов на GitHub</div>
+<div><strong data-n="8">0</strong>курсов завершено</div>
+<div><strong data-n="4">0</strong>технологии в изучении</div>
+</div>
+</div>
+
+<section id="video" class="rv">
+<h2>Видео-резюме</h2>
+<p class="sub">Минутный обзор: мой бэкграунд, ключевые проекты и стажировка, которую я ищу.</p>
+<div class="vid" id="vid"></div>
+<p style="margin-top:14px"><a class="btn" id="vlink" href="#" target="_blank" rel="noopener" hidden>Смотреть на YouTube</a></p>
+</section>
+
+<section id="projects" class="rv">
+<h2>Проекты</h2>
+<p class="sub">Выберите проект, чтобы увидеть подробности.</p>
+<div id="list"></div>
+</section>
+
+<section id="skills" class="rv">
+<h2>Навыки</h2>
+<p class="sub">От сильных сторон к изучаемому. Пунктирные рамки — в процессе изучения.</p>
+<div class="skills">
+<div class="sk"><h3>Используется в проектах</h3><div class="chips"><span class="chip">Ubuntu Server</span><span class="chip">nginx</span><span class="chip">systemd</span><span class="chip">Docker Compose</span><span class="chip">Tailscale Funnel</span><span class="chip">ufw</span><span class="chip">netplan</span><span class="chip">CUPS</span><span class="chip">llama.cpp (Vulkan)</span><span class="chip">Flask</span><span class="chip">Claude Code</span><span class="chip">Claude API (основы)</span></div></div>
+<div class="sk"><h3>Уверенно</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">PWA</span></div></div>
+<div class="sk"><h3>Базово</h3><div class="chips"><span class="chip">Git</span><span class="chip">Python</span><span class="chip">Go</span><span class="chip">PostgreSQL</span><span class="chip">Express</span><span class="chip">C++ (основы)</span><span class="chip">React (Vite)</span></div></div>
+<div class="sk"><h3>Сейчас изучаю</h3><div class="chips"><span class="chip learn">Node.js</span><span class="chip learn">React</span><span class="chip learn">Angular</span><span class="chip learn">Vue</span></div></div>
+</div>
+</section>
+
+<section id="edu" class="rv">
+<h2>Учёба</h2>
+<div class="tl">
+<div class="now"><h3>МГКЦТ, «Техник-программист»</h3><p>Цифровые технологии, 2 курс (2025 — н. в.)</p></div>
+<div class="now"><h3>React, Angular, Vue и Node.js</h3><p>Академия IT «ШАГ», курс 3, в процессе.</p></div>
+<div><h3>Claude Academy (Anthropic): 6 курсов</h3><p>Все завершены, список в блоке «Сертификаты» ниже.</p></div>
+<div><h3>HTML, CSS, JavaScript</h3><p>Академия IT «ШАГ», курс 2, завершён.</p></div>
+<div><h3>C++ (основы)</h3><p>Академия IT «ШАГ», курс 1, завершён.</p></div>
+<div><h3>Английский язык</h3><p>Занятия по индивидуальной программе.</p></div>
+</div>
+</section>
+
+<section id="certs" class="rv">
+<h2>Сертификаты</h2>
+<div class="badges" id="badges"></div>
+</section>
+
+<section id="contact" class="rv">
+<h2>Давайте работать вместе</h2>
+<p class="sub">Готов расти на реальных задачах в стажировке по Linux/DevOps или бэкенду. Доступность: 18 часов в неделю во второй половине дня, удалённо или в офисе в Минске.</p>
+<a class="btn solid" href="https://t.me/MaThEwHu" target="_blank" rel="noopener">Telegram: @MaThEwHu</a>
+<a class="btn" href="mailto:mattthewgubnnn@gmail.com">mattthewgubnnn@gmail.com</a>
+<a class="btn" href="https://github.com/Matthew-Guba" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" id="li" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+</section>
+</main>
+<footer><div class="wrap">Матвей Губанов</div></footer>
+
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var $=function(s){return document.querySelector(s)};
+var css=function(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()};
+
+
+/* ===== НАСТРОЙКИ / SETTINGS ===== */
+/* Видео-резюме. type: 'none' | 'file' | 'youtube' | 'rutube' | 'vimeo'
+   src: для file — путь к .mp4 (например 'video/resume.mp4'); для остальных — ID видео.
+   src можно задать по языкам: {ru:'...', en:'...'}. poster — картинка-заставка (необязательно).
+   captions — файлы субтитров .vtt (необязательно). */
+var VIDEO={type:'youtube',src:'V0N_YPVaVVo',poster:'',captions:{ru:'',en:''}};
+/* Бейджи Anthropic. u — ссылка на сертификат (оставь '' пока ссылки нет) */
+var REPO='https://github.com/Matthew-Guba/anthropic-courses';
+var BADGES=[
+{t:'Claude Code 101',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:REPO},
+{t:'Claude Platform 101',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:REPO},
+{t:'Building with the Claude API',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:REPO},
+{t:'Introduction to Model Context Protocol',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:REPO},
+{t:'Claude Code in action',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:REPO},
+{t:'Introduction to agent skills',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:REPO},
+{t:'EF SET C1',o:'EF SET',s:{ru:'Сертификат английского, уровень C1',en:'English certificate, C1 level'},u:'https://cert.efset.org/6k329T',i:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABQAFADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDbooor9GP5oCiiigYU5abT1FRN6Atx61ItMWpFrzazN4j1qRajWpVryqzOmJmUUUV9UecFFFFACinqKQCnqK56sy4ocoqRRTVFPUV5laR0RQ5RUq0xRUi15daR0RRlV1fw30y3v7+6mvIY5oYYgNjpuBYnIP4BSffgd65bFdx8PtR0nT9Hu47zUIbW4nm+UnOQu3APTs36GvosdUaotQ3Nsip05Y6DqtKKu9dttN/Mj1yFGjNpH4YjszNKsCTgqxGW7Y5yRn/PA29Rt9NsWiMHhOPUUcFnMSKNuDjB+oz+h6g5w5rjTU1bTyPEVxeW6u0shnfhCqkL0HU5NV/EPiO7/tCSPSr9haeWqjaBhuMnqM9a8xqc+WK9eq/4J77xWHoRqVJtXukrKDffa1ra7lDw/DBf63OXtopHMcsltbMdqSSD7icY/LvjHel1SaQ272+paSlpeqwaJ47fyDt/iVlwAR0weoqppENlNLJBeTfZ98ZEMpzsSQEEbsc7SMjPbINa1zK1toFzY3upwX7yPGbaOOczeSQfmfd/DkcYHXPtV1p2n9x4tD3sO+nxO+n3Nb37Pz0W5avUu7ZLFLDQLWeJrGCQyHTvNLOy5Ylsc81n6Telb2OB7DTnWW5XeJLUErlgCo9B7dqv32+7SyktNes4ESyhjaNrxoyrKuGBAHrWPZ7YdVhMkqMsdwpaRTlSAwyc9xXA5XjqdeIm4VouL0v5Wt5F3X7oNfXdnHZWEEcVw6oYbcI4CsQBuFZqirOrOk2r3s0TB43uJGVh0ILEg1AoriqSsjjryc6sm3fUzdtLin7aXFfSOseWojAKcBTgKUCsZVilEQCnAUoWnAVyzqmiiCingUAU9RXDUqG0YgBT1FCingV59WobRiUMUoFPxS4r2XWOXlGBaUCn7aXFZSrFKI0CnAUoFOArnnVLURAKeBSgU4CuOpVNYxACngUAU6uGc7mqR//Z'}
+]; /* i:'img/badge.png' — необязательная картинка бейджа вместо иконки */
+/* ================================= */
+var EMB={youtube:'https://www.youtube-nocookie.com/embed/',rutube:'https://rutube.ru/play/embed/',vimeo:'https://player.vimeo.com/video/'};
+var U={ru:{gh:'Код на GitHub',live:'Рабочий проект',copied:'Скопировано',manual:'Скопируйте вручную: ',vt:'Видео-резюме скоро появится',vs:'Здесь будет короткое видео обо мне.',vtitle:'Видео-резюме',cert:'Курс завершён',built:'Эта страница сделана с Claude',certL:'Открыть сертификат',themeL:'Сменить тему',langL:'Switch to English',title:'Матвей Губанов — стажировка Linux/DevOps и бэкенд'},
+en:{gh:'Code on GitHub',live:'Live demo',copied:'Copied',manual:'Copy manually: ',vt:'Video resume coming soon',vs:'A short video about me will appear here.',vtitle:'Video resume',cert:'Course completed',built:'This page was built with Claude',certL:'Open certificate',themeL:'Toggle theme',langL:'Переключить на русский',title:'Matvei Hubanau — Linux/DevOps & Backend internship'}};
+var LANG='';try{LANG=localStorage.getItem('lang')||''}catch(e){}
+if(LANG!=='ru'&&LANG!=='en')LANG=/^(ru|be|uk)/i.test(navigator.language||'')?'ru':'en';
+
+/* mesh network background */
+var cv=$('#mesh'),cx=cv.getContext('2d'),W,H,N=[],mx=-999,my=-999,run=true,D=Math.min(devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+var n=Math.min(70,Math.floor(W*H/17000));N=[];for(var i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+function frame(){if(!run)return;cx.clearRect(0,0,W,H);var a=css('--acc');
+for(var i=0;i<N.length;i++){var p=N[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+var dx=p.x-mx,dy=p.y-my,d=dx*dx+dy*dy;if(d<14000){p.x+=dx*.004;p.y+=dy*.004}
+cx.globalAlpha=.55;cx.fillStyle=a;cx.beginPath();cx.arc(p.x,p.y,1.8,0,6.3);cx.fill();
+for(var j=i+1;j<N.length;j++){var q=N[j],ex=p.x-q.x,ey=p.y-q.y,e=ex*ex+ey*ey;
+if(e<16000){cx.globalAlpha=(1-e/16000)*.28;cx.strokeStyle=a;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}}
+requestAnimationFrame(frame)}
+size();addEventListener('resize',size);
+addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)frame()});
+if(RM){frame();run=false}else frame();
+
+/* role typing */
+var SK=['Ubuntu Server · nginx · systemd','Docker Compose · Tailscale Funnel','Python · Go · Node.js','PostgreSQL · Git · Flask','llama.cpp (Vulkan) · CUPS','Claude Code · Claude API · MCP','HTML · CSS · JavaScript · PWA'];
+var ROLES={ru:SK,en:SK},roles=ROLES.ru,ri=0,ci=0,del=false,R=$('#role');
+function type(){var t=roles[ri];R.innerHTML=t.slice(0,ci)+'<i></i>';
+if(RM){R.textContent=roles[0];return}
+if(!del&&ci<t.length){ci++;setTimeout(type,70)}else if(!del){del=true;setTimeout(type,1400)}
+else if(ci>0){ci--;setTimeout(type,35)}else{del=false;ri=(ri+1)%roles.length;setTimeout(type,300)}}
+type();
+
+/* projects accordion */
+var PRU=[
+['Домашний ИИ-сервер','Ubuntu, llama.cpp, Flask, CUPS, nginx','Сервер 24/7 на старом ПК (i5-3570K, RX 470 4 ГБ, 8 ГБ DDR3). Даёт друзьям бесплатный ИИ-чат, сетевую печать и стартовую страницу по публичной ссылке.',['ИИ-чат: llama.cpp на GPU через Vulkan, Qwen3-4B Q4_K_M, около 34 токенов в секунду','Веб-печать на Flask: PDF, Word, Excel, PowerPoint, изображения и HEIC, копии, дуплекс, диапазон страниц, лимит 100 МБ','Принтер HP LaserJet P1606dn по сети через CUPS и LibreOffice headless','Публикация через Tailscale Funnel за nginx: ограничение частоты запросов, закрытые служебные пути, CUPS и SSH наружу не выставлены','Автозапуск через systemd, ufw, скрипты мониторинга, резервная копия конфигов','Решённые задачи: заменил AirLLM (нужна CUDA) на llama.cpp с Vulkan для видеокарты AMD; собрал llama.cpp под Vulkan (SPIR-V, glslang); разобрал сеть сервера (netplan, DHCP); перевёл принтер в другую подсеть и подобрал драйвер foo2zjs; победил зависание очереди CUPS; починил публикацию через Tailscale Funnel и конфликт кэша браузера','Электричество обходится примерно в 100–120 BYN в год, для друзей доступ бесплатный'],'https://github.com/Matthew-Guba/home-ai-server'],
+['Home AI Chat','React, Node.js, Express, Docker','Веб-чат для домашнего ИИ-сервера: интерфейс на React, прослойка на Node.js, модель Qwen3-4B работает в llama.cpp.',['Ответ печатается по мере генерации (потоковая передача SSE), есть остановка генерации','Защита открытого доступа: лимиты запросов с одного адреса и общий лимит, не больше двух одновременных генераций, проверка входных данных','Необязательный режим доступа по токену','История диалога в браузере, адаптивный тёмный интерфейс','Запуск через Docker Compose с многоэтапной сборкой'],'https://github.com/Matthew-Guba/home-ai-chat'],
+['Coinflip','Go, chi, PostgreSQL, Docker','Серверная часть игры «орёл/решка» с настраиваемым RTP.',['REST API: ставка, баланс, история','Админ-эндпоинты со сменой RTP по токену','Честная генерация результата на сидах сервера и клиента','Запуск через Docker Compose'],'https://github.com/Matthew-Guba/coinflip'],
+['Termux Telegram Bot','Python, python-telegram-bot','Бот управляет Android-устройством через Telegram: информация о системе и файловый менеджер.',['CPU, память, диски, батарея','Плагинная архитектура','Доступ только для разрешённых пользователей, защита от опасных команд'],'https://github.com/Matthew-Guba/Termux'],
+['cubeRotation','C++','Консольное приложение: трёхмерный куб вращается в реальном времени.',['Вращение вокруг осей X, Y и Z','Рендер в текстовом режиме через буфер символов, без внешних библиотек','Проекция 3D в 2D, настраиваемые поле зрения и дистанция камеры','Код для Windows и POSIX-систем'],'https://github.com/Matthew-Guba/cubeRotation'],
+
+['personality-quiz','JavaScript, PWA, Service Worker','Тест из 30 вопросов: определяет тип личности по модели MBTI, социальный тип и даёт рекомендации по карьере. Работает офлайн как PWA.',['Расчёт 18 черт по весам ответов','История последних 20 результатов в localStorage','Service Worker кэширует ресурсы, тест работает без интернета','Манифест PWA: можно установить на телефон','Адаптивный дизайн, тёмная тема, поддержка safe-area на iOS','Разделённый на модули код (вопросы, анализ, результаты, хранилище)'],'https://github.com/Matthew-Guba/personality-quiz']];
+var PEN=[
+['Home AI Server','Ubuntu, llama.cpp, Flask, CUPS, nginx','A 24/7 server on an old PC (i5-3570K, RX 470 4 GB, 8 GB DDR3). It gives friends a free AI chat, network printing and a landing page behind a public link.',['AI chat: llama.cpp on the GPU via Vulkan, Qwen3-4B Q4_K_M, about 34 tokens per second','Flask web printing: PDF, Word, Excel, PowerPoint, images and HEIC, copies, duplex, page ranges, 100 MB limit','HP LaserJet P1606dn over the network via CUPS and headless LibreOffice','Published through Tailscale Funnel behind nginx: rate limiting, internal paths closed, CUPS and SSH not exposed','Autostart with systemd, ufw, monitoring scripts, config backups','Key challenges solved: replaced AirLLM (needs CUDA) with llama.cpp on Vulkan for an AMD GPU; built llama.cpp for Vulkan (SPIR-V, glslang); troubleshot the server network (netplan, DHCP); moved the printer to another subnet and found the foo2zjs driver; fixed CUPS print queue freezes; fixed Tailscale Funnel publishing and a browser cache conflict','Runs on about 100–120 BYN of electricity per year; free for friends'],'https://github.com/Matthew-Guba/home-ai-server'],
+['Home AI Chat','React, Node.js, Express, Docker','Web chat for the home AI server: React interface, Node.js layer, Qwen3-4B running in llama.cpp.',['The reply streams as it is generated (SSE), with a stop button','Protection for public access: per-IP and global rate limits, at most two concurrent generations, input validation','Optional token-based access','Chat history in the browser, responsive dark interface','Runs with Docker Compose using a multi-stage build'],'https://github.com/Matthew-Guba/home-ai-chat'],
+['Coinflip','Go, chi, PostgreSQL, Docker','Backend for a heads-or-tails game with configurable RTP.',['REST API: bet, balance, history','Admin endpoints for changing RTP, protected by a token','Provably fair outcome generation based on server and client seeds','Runs with Docker Compose'],'https://github.com/Matthew-Guba/coinflip'],
+['Termux Telegram Bot','Python, python-telegram-bot','A bot that controls an Android device through Telegram: system info and a file manager.',['CPU, memory, disks, battery','Plugin architecture','Access only for allowed users, protection from dangerous commands'],'https://github.com/Matthew-Guba/Termux'],
+['cubeRotation','C++','A console app: a 3D cube rotating in real time.',['Rotation around the X, Y and Z axes','Text-mode rendering through a character buffer, no external libraries','3D to 2D projection, adjustable field of view and camera distance','Code for Windows and POSIX systems'],'https://github.com/Matthew-Guba/cubeRotation'],
+['personality-quiz','JavaScript, PWA, Service Worker','A 30-question test that determines the MBTI personality type and social type and gives career recommendations. Works offline as a PWA.',['18 traits calculated from answer weights','History of the last 20 results in localStorage','Service Worker caches assets, so the test works offline','PWA manifest: installable on a phone','Responsive design, dark theme, iOS safe-area support','Modular code (questions, analysis, results, storage)'],'https://github.com/Matthew-Guba/personality-quiz']];
+var P=PRU;
+/* Ссылки проектов (ключ — имя репозитория). live — рабочий проект. Пустое поле — кнопка не показывается.
+   Годовой проект «ШАГ»: добавьте его первой строкой в PRU и PEN и ключ сюда. */
+var LINKS={'home-ai-server':{live:'https://mat.taile19e43.ts.net/'},'home-ai-chat':{live:'https://mat.taile19e43.ts.net:8443/'},'coinflip':{live:''},'Termux':{live:''},'cubeRotation':{live:''},'personality-quiz':{live:''}};
+function lk(p){var k=LINKS[(p[4]||'').split('/').pop()]||{};
+function b(u,t,s){return u?'<a class="btn'+(s?' solid':'')+'" href="'+u+'" target="_blank" rel="noopener">'+t+'</a>':''}
+var h=b(k.live,U[LANG].live,1)+b(p[4],U[LANG].gh);
+return h?'<div class="links">'+h+'</div>':''}
+var L=$('#list');
+function renderP(){L.innerHTML='';
+P.forEach(function(p){var r=document.createElement('div');r.className='row';r.dataset.open='false';
+var ul=p[3].length?'<ul>'+p[3].map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>':'';
+r.innerHTML='<button type="button" aria-expanded="false"><h3>'+p[0]+'</h3><span class="tag">'+p[1]+'</span><span class="pl" aria-hidden="true">+</span></button><div class="body"><div><p>'+p[2]+'</p>'+ul+lk(p)+'</div></div>';
+var b=r.firstChild;b.onclick=function(){var o=r.dataset.open!=='true';r.dataset.open=o;b.setAttribute('aria-expanded',o)};L.appendChild(r)});
+}
+
+/* reveal + counters */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+document.querySelectorAll('[data-n]').forEach(function(el){var n=+el.dataset.n;if(RM){el.textContent=n;return}
+var s=null;(function f(t){if(s===null)s=t;var k=Math.min((t-s)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(performance.now())});
+
+/* translations of static text (key = Russian original) */
+var EN={'Видео':'Video','Проекты':'Projects','Навыки':'Skills','Учёба':'Education','Сертификаты':'Certificates','Контакты':'Contact','МГ':'MH',
+'Матвей':'Matvei','Губанов':'Hubanau','Матвей Губанов':'Matvei Hubanau',
+'Студент колледжа, начинающий техник-программист. Ищу стажировку по Linux/DevOps или бэкенду.':'College student, aspiring software technician. Looking for an internship in Linux/DevOps or backend.',
+'проектов на GitHub':'projects on GitHub','курсов завершено':'courses completed','технологии в изучении':'technologies in progress',
+'Видео-резюме':'Video resume','Смотреть на YouTube':'Watch on YouTube','Минутный обзор: мой бэкграунд, ключевые проекты и стажировка, которую я ищу.':'A 1-minute overview of my background, key projects, and the internship role I’m seeking.',
+'Выберите проект, чтобы увидеть подробности.':'Select a project to see details.',
+'От сильных сторон к изучаемому. Пунктирные рамки — в процессе изучения.':'From strongest skills to those in progress. Dashed borders mean currently learning.',
+'Используется в проектах':'Used in Projects','Уверенно':'Confident','Базово':'Basics','Сейчас изучаю':'Currently Learning','C++ (основы)':'C++ (basics)','Claude API (основы)':'Claude API (basics)',
+'МГКЦТ, «Техник-программист»':'Minsk State College of Digital Technologies (MGKCT), “Software Technician”','Цифровые технологии, 2 курс (2025 — н. в.)':'Digital technologies, 2nd year (2025 – present)',
+'React, Angular, Vue и Node.js':'React, Angular, Vue and Node.js','Академия IT «ШАГ», курс 3, в процессе.':'IT Academy STEP, Module 3, in progress.',
+'Claude Academy (Anthropic): 6 курсов':'Claude Academy (Anthropic): 6 courses','Все завершены, список в блоке «Сертификаты» ниже.':'All completed; see the Certificates section below.',
+'HTML, CSS, JavaScript':'HTML, CSS, JavaScript','Академия IT «ШАГ», курс 2, завершён.':'IT Academy STEP, Module 2, completed.','Академия IT «ШАГ», курс 1, завершён.':'IT Academy STEP, Module 1, completed.',
+'Английский язык':'English','Занятия по индивидуальной программе.':'Private lessons on an individual program.',
+'Давайте работать вместе':'Let’s work together',
+'Готов расти на реальных задачах в стажировке по Linux/DevOps или бэкенду. Доступность: 18 часов в неделю во второй половине дня, удалённо или в офисе в Минске.':'Fully ready to grow through real-world projects in a Linux/DevOps or backend internship. Availability: 18 hours/week in the afternoons, remote or on-site in Minsk.'};
+var TN=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nd;
+while(nd=w.nextNode()){var tt=nd.nodeValue.trim();if(tt&&EN[tt]!==undefined&&!nd.parentElement.closest('#list,#out,#role,#vid,#badges,.toast,script,style'))TN.push([nd,nd.nodeValue,tt])}
+
+/* LinkedIn: вставьте ссылку на профиль */
+var LINKEDIN='';if(LINKEDIN){var li=$('#li');li.href=LINKEDIN;li.hidden=false}
+
+/* video resume */
+function pick(x){return x&&typeof x==='object'?(x[LANG]||x.ru||x.en||''):(x||'')}
+function renderVideo(){var v=$('#vid'),c=VIDEO,src=pick(c.src),h='';
+if(c.type==='file'&&src){h='<video controls playsinline preload="metadata"'+(c.poster?' poster="'+pick(c.poster)+'"':'')+'><source src="'+src+'">';
+['ru','en'].forEach(function(l){if(c.captions&&c.captions[l])h+='<track kind="subtitles" srclang="'+l+'" label="'+(l==='ru'?'Русский':'English')+'" src="'+c.captions[l]+'"'+(l===LANG?' default':'')+'>'});h+='</video>'}
+else if(EMB[c.type]&&src)h='<iframe src="'+EMB[c.type]+src+'" title="'+U[LANG].vtitle+'" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+else h='<div class="slot"><div class="play" aria-hidden="true">▶</div><b>'+U[LANG].vt+'</b>'+U[LANG].vs+'</div>';
+v.innerHTML=h;var vl=$('#vlink');if(c.type==='youtube'&&src){vl.href='https://www.youtube.com/watch?v='+src;vl.hidden=false}else vl.hidden=true}
+
+/* badges */
+var STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>';
+function renderBadges(){$('#badges').innerHTML=BADGES.map(function(b){
+var in_='<span>'+(b.i?'<img src="'+b.i+'" alt="" width="34" height="34">':STAR)+'</span><span><b>'+b.t+'</b><small>'+pick(b.o)+' · '+pick(b.s)+'</small></span>';
+return b.u?'<a class="bdg" href="'+b.u+'" target="_blank" rel="noopener" title="'+U[LANG].certL+'">'+in_+'</a>':'<div class="bdg">'+in_+'</div>'}).join('')}
+
+/* theme */
+var TH=$('#theme'),dk=matchMedia('(prefers-color-scheme:dark)');
+function eff(){return document.documentElement.dataset.theme||(dk.matches?'dark':'light')}
+function themeUI(){TH.textContent=eff()==='dark'?'☀':'☾';TH.setAttribute('aria-label',U[LANG].themeL)}
+try{var st=localStorage.getItem('theme');if(st==='dark'||st==='light')document.documentElement.dataset.theme=st}catch(e){}
+TH.onclick=function(){var n=eff()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}themeUI()};
+dk.addEventListener&&dk.addEventListener('change',themeUI);
+
+/* language */
+function applyLang(){var d=document.documentElement;d.lang=LANG;document.title=U[LANG].title;
+TN.forEach(function(x){x[0].nodeValue=LANG==='en'?x[1].replace(x[2],function(){return EN[x[2]]}):x[1]});
+roles=ROLES[LANG];ri=0;ci=0;del=false;if(RM)R.textContent=roles[0];
+
+P=LANG==='en'?PEN:PRU;renderP();renderVideo();renderBadges();
+var b=$('#lang');b.textContent=LANG==='ru'?'EN':'RU';b.setAttribute('aria-label',U[LANG].langL);themeUI()}
+$('#lang').onclick=function(){LANG=LANG==='ru'?'en':'ru';try{localStorage.setItem('lang',LANG)}catch(e){}applyLang()};
+applyLang();
+})();
+</script>
+</body>
+</html>
