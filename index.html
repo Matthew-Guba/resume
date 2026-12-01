@@ -11,7 +11,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1f4fa;--bg2:#e3e9f4;--ink:#101828;--mute:#51607d;--line:#c5cfe3;--acc:#0a6fa8;--warm:#b0620a;--ok:#0c8a58;color-scheme:light}}
 :root[data-theme="dark"]{--bg:#0d1320;--bg2:#141c2e;--ink:#e8edf7;--mute:#8e9bb5;--line:#26324b;--acc:#58d0ff;--warm:#ffb454;--ok:#4fe3a0;color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden}
 #mesh{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -23,7 +23,7 @@ nav a{color:var(--mute);text-decoration:none;font-size:15px}nav a:hover,nav a:fo
 nav b{margin-right:auto;font-weight:700;color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .hero{padding:clamp(48px,10vw,110px) 0 40px}
-h1{font-size:clamp(38px,12vw,92px);overflow-wrap:anywhere;line-height:.98;margin:0 0 18px;letter-spacing:-.035em;font-weight:800}
+h1{font-size:clamp(34px,11.5vw,92px);white-space:nowrap;line-height:.98;margin:0 0 18px;letter-spacing:-.035em;font-weight:800}
 h1 span{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 h1 span:nth-child(2){animation-delay:.12s;color:transparent;-webkit-text-stroke:2px var(--ink)}
 @keyframes rise{from{opacity:0;transform:translateY(40px) skewY(3deg)}}
@@ -88,7 +88,7 @@ a.bdg:hover{border-color:var(--acc);transform:translateY(-2px)}
 .bdg svg{width:34px;height:34px;flex:none;color:var(--warm)}
 .bdg img{width:34px;height:34px;flex:none;object-fit:contain;border-radius:8px}
 .bdg b{display:block;font-size:15px;line-height:1.25}.bdg small{display:block;color:var(--mute);font:12px var(--mono)}
-@media (max-width:560px){.sk{grid-template-columns:1fr}h1{letter-spacing:-.03em}h1 span:nth-child(2){-webkit-text-stroke:1.5px var(--ink)}.role{min-height:2.7em}}
+@media (max-width:560px){.sk{grid-template-columns:1fr}h1{letter-spacing:-.03em}h1 span:nth-child(2){color:var(--acc);-webkit-text-stroke:0}.role{min-height:2.7em}}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:0 4px 22px}.links .btn{padding:9px 18px;font-size:15px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -104,7 +104,7 @@ a.bdg:hover{border-color:var(--acc);transform:translateY(-2px)}
 <div class="role" id="role" aria-live="off"></div>
 <p class="lead">Студент колледжа, начинающий техник-программист. Ищу стажировку по Linux/DevOps или бэкенду.</p>
 <div class="stats">
-<div><strong data-n="6">0</strong>проектов на GitHub</div>
+<div><strong data-n="7">0</strong>проектов на GitHub</div>
 <div><strong data-n="8">0</strong>курсов завершено</div>
 <div><strong data-n="4">0</strong>технологии в изучении</div>
 </div>
@@ -125,7 +125,6 @@ a.bdg:hover{border-color:var(--acc);transform:translateY(-2px)}
 
 <section id="skills" class="rv">
 <h2>Навыки</h2>
-<p class="sub">От сильных сторон к изучаемому. Пунктирные рамки — в процессе изучения.</p>
 <div class="skills">
 <div class="sk"><h3>Используется в проектах</h3><div class="chips"><span class="chip">Ubuntu Server</span><span class="chip">nginx</span><span class="chip">systemd</span><span class="chip">Docker Compose</span><span class="chip">Tailscale Funnel</span><span class="chip">ufw</span><span class="chip">netplan</span><span class="chip">CUPS</span><span class="chip">llama.cpp (Vulkan)</span><span class="chip">Flask</span><span class="chip">Claude Code</span><span class="chip">Claude API (основы)</span></div></div>
 <div class="sk"><h3>Уверенно</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">PWA</span></div></div>
@@ -157,6 +156,8 @@ a.bdg:hover{border-color:var(--acc);transform:translateY(-2px)}
 <a class="btn solid" href="https://t.me/MaThEwHu" target="_blank" rel="noopener">Telegram: @MaThEwHu</a>
 <a class="btn" href="mailto:mattthewgubnnn@gmail.com">mattthewgubnnn@gmail.com</a>
 <a class="btn" href="https://github.com/Matthew-Guba" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="Matvey_Gubanov_CV_RU.pdf" target="_blank" rel="noopener">Резюме PDF · RU</a>
+<a class="btn" href="Matvey_Gubanov_CV_EN.pdf" target="_blank" rel="noopener">CV PDF · EN</a>
 <a class="btn" id="li" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
 </section>
 </main>
@@ -174,16 +175,18 @@ var css=function(v){return getComputedStyle(document.documentElement).getPropert
    src: для file — путь к .mp4 (например 'video/resume.mp4'); для остальных — ID видео.
    src можно задать по языкам: {ru:'...', en:'...'}. poster — картинка-заставка (необязательно).
    captions — файлы субтитров .vtt (необязательно). */
-var VIDEO={type:'youtube',src:'V0N_YPVaVVo',poster:'',captions:{ru:'',en:''}};
+var VIDEO={type:'youtube',src:'ALkBPV6bVFs',poster:'',captions:{ru:'',en:''}};
 /* Бейджи Anthropic. u — ссылка на сертификат (оставь '' пока ссылки нет) */
 var REPO='https://github.com/Matthew-Guba/anthropic-courses';
+/* Прямые ссылки на сертификаты: вставьте URL между кавычками. Пока пусто — бейдж ведёт на репозиторий. */
+var CERT={'Claude Code 101':'https://github.com/Matthew-Guba/anthropic-courses/blob/main/claude-academy-badge-claude-code-101.pdf','Claude Platform 101':'https://github.com/Matthew-Guba/anthropic-courses/blob/main/claude-academy-badge-claude-platform-101.pdf','Building with the Claude API':'https://github.com/Matthew-Guba/anthropic-courses/blob/main/claude-academy-badge-building-with-the-claude-api.pdf','Introduction to Model Context Protocol':'https://github.com/Matthew-Guba/anthropic-courses/blob/main/claude-academy-badge-introduction-to-model-context-protocol.pdf','Claude Code in action':'https://github.com/Matthew-Guba/anthropic-courses/blob/main/claude-academy-badge-claude-code-in-action.pdf','Introduction to agent skills':''};
 var BADGES=[
-{t:'Claude Code 101',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:REPO},
-{t:'Claude Platform 101',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:REPO},
-{t:'Building with the Claude API',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:REPO},
-{t:'Introduction to Model Context Protocol',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:REPO},
-{t:'Claude Code in action',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:REPO},
-{t:'Introduction to agent skills',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:REPO},
+{t:'Claude Code 101',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:CERT['Claude Code 101']||REPO},
+{t:'Claude Platform 101',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:CERT['Claude Platform 101']||REPO},
+{t:'Building with the Claude API',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:CERT['Building with the Claude API']||REPO},
+{t:'Introduction to Model Context Protocol',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:CERT['Introduction to Model Context Protocol']||REPO},
+{t:'Claude Code in action',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:CERT['Claude Code in action']||REPO},
+{t:'Introduction to agent skills',o:'Claude Academy',s:{ru:'Курс завершён',en:'Course completed'},u:CERT['Introduction to agent skills']||REPO},
 {t:'EF SET C1',o:'EF SET',s:{ru:'Сертификат английского, уровень C1',en:'English certificate, C1 level'},u:'https://cert.efset.org/6k329T',i:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABQAFADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDbooor9GP5oCiiigYU5abT1FRN6Atx61ItMWpFrzazN4j1qRajWpVryqzOmJmUUUV9UecFFFFACinqKQCnqK56sy4ocoqRRTVFPUV5laR0RQ5RUq0xRUi15daR0RRlV1fw30y3v7+6mvIY5oYYgNjpuBYnIP4BSffgd65bFdx8PtR0nT9Hu47zUIbW4nm+UnOQu3APTs36GvosdUaotQ3Nsip05Y6DqtKKu9dttN/Mj1yFGjNpH4YjszNKsCTgqxGW7Y5yRn/PA29Rt9NsWiMHhOPUUcFnMSKNuDjB+oz+h6g5w5rjTU1bTyPEVxeW6u0shnfhCqkL0HU5NV/EPiO7/tCSPSr9haeWqjaBhuMnqM9a8xqc+WK9eq/4J77xWHoRqVJtXukrKDffa1ra7lDw/DBf63OXtopHMcsltbMdqSSD7icY/LvjHel1SaQ272+paSlpeqwaJ47fyDt/iVlwAR0weoqppENlNLJBeTfZ98ZEMpzsSQEEbsc7SMjPbINa1zK1toFzY3upwX7yPGbaOOczeSQfmfd/DkcYHXPtV1p2n9x4tD3sO+nxO+n3Nb37Pz0W5avUu7ZLFLDQLWeJrGCQyHTvNLOy5Ylsc81n6Telb2OB7DTnWW5XeJLUErlgCo9B7dqv32+7SyktNes4ESyhjaNrxoyrKuGBAHrWPZ7YdVhMkqMsdwpaRTlSAwyc9xXA5XjqdeIm4VouL0v5Wt5F3X7oNfXdnHZWEEcVw6oYbcI4CsQBuFZqirOrOk2r3s0TB43uJGVh0ILEg1AoriqSsjjryc6sm3fUzdtLin7aXFfSOseWojAKcBTgKUCsZVilEQCnAUoWnAVyzqmiiCingUAU9RXDUqG0YgBT1FCingV59WobRiUMUoFPxS4r2XWOXlGBaUCn7aXFZSrFKI0CnAUoFOArnnVLURAKeBSgU4CuOpVNYxACngUAU6uGc7mqR//Z'}
 ]; /* i:'img/badge.png' — необязательная картинка бейджа вместо иконки */
 /* ================================= */
@@ -220,6 +223,7 @@ type();
 
 /* projects accordion */
 var PRU=[
+['JsFinal — каталог фильмов и сериалов','HTML, CSS, JavaScript, Kinopoisk API','Веб-приложение для поиска и просмотра информации о фильмах и сериалах, вдохновлённое Кинопоиском. Данные приходят из Kinopoisk API Unofficial.',['Главная страница с подборками популярных фильмов и премьер','Поиск по названию с рейтингами, постерами и описаниями','История просмотров и запросов в localStorage','Страница настроек, адаптивная вёрстка','Асинхронные запросы к внешнему API (fetch)'],'https://github.com/Matthew-Guba/JsFinal'],
 ['Домашний ИИ-сервер','Ubuntu, llama.cpp, Flask, CUPS, nginx','Сервер 24/7 на старом ПК (i5-3570K, RX 470 4 ГБ, 8 ГБ DDR3). Даёт друзьям бесплатный ИИ-чат, сетевую печать и стартовую страницу по публичной ссылке.',['ИИ-чат: llama.cpp на GPU через Vulkan, Qwen3-4B Q4_K_M, около 34 токенов в секунду','Веб-печать на Flask: PDF, Word, Excel, PowerPoint, изображения и HEIC, копии, дуплекс, диапазон страниц, лимит 100 МБ','Принтер HP LaserJet P1606dn по сети через CUPS и LibreOffice headless','Публикация через Tailscale Funnel за nginx: ограничение частоты запросов, закрытые служебные пути, CUPS и SSH наружу не выставлены','Автозапуск через systemd, ufw, скрипты мониторинга, резервная копия конфигов','Решённые задачи: заменил AirLLM (нужна CUDA) на llama.cpp с Vulkan для видеокарты AMD; собрал llama.cpp под Vulkan (SPIR-V, glslang); разобрал сеть сервера (netplan, DHCP); перевёл принтер в другую подсеть и подобрал драйвер foo2zjs; победил зависание очереди CUPS; починил публикацию через Tailscale Funnel и конфликт кэша браузера','Электричество обходится примерно в 100–120 BYN в год, для друзей доступ бесплатный'],'https://github.com/Matthew-Guba/home-ai-server'],
 ['Home AI Chat','React, Node.js, Express, Docker','Веб-чат для домашнего ИИ-сервера: интерфейс на React, прослойка на Node.js, модель Qwen3-4B работает в llama.cpp.',['Ответ печатается по мере генерации (потоковая передача SSE), есть остановка генерации','Защита открытого доступа: лимиты запросов с одного адреса и общий лимит, не больше двух одновременных генераций, проверка входных данных','Необязательный режим доступа по токену','История диалога в браузере, адаптивный тёмный интерфейс','Запуск через Docker Compose с многоэтапной сборкой'],'https://github.com/Matthew-Guba/home-ai-chat'],
 ['Coinflip','Go, chi, PostgreSQL, Docker','Серверная часть игры «орёл/решка» с настраиваемым RTP.',['REST API: ставка, баланс, история','Админ-эндпоинты со сменой RTP по токену','Честная генерация результата на сидах сервера и клиента','Запуск через Docker Compose'],'https://github.com/Matthew-Guba/coinflip'],
@@ -228,6 +232,7 @@ var PRU=[
 
 ['personality-quiz','JavaScript, PWA, Service Worker','Тест из 30 вопросов: определяет тип личности по модели MBTI, социальный тип и даёт рекомендации по карьере. Работает офлайн как PWA.',['Расчёт 18 черт по весам ответов','История последних 20 результатов в localStorage','Service Worker кэширует ресурсы, тест работает без интернета','Манифест PWA: можно установить на телефон','Адаптивный дизайн, тёмная тема, поддержка safe-area на iOS','Разделённый на модули код (вопросы, анализ, результаты, хранилище)'],'https://github.com/Matthew-Guba/personality-quiz']];
 var PEN=[
+['JsFinal — movie and TV catalog','HTML, CSS, JavaScript, Kinopoisk API','Web app for searching and browsing movies and TV series, inspired by Kinopoisk. Data comes from Kinopoisk API Unofficial.',['Home page with popular movies and new releases','Search by title with ratings, posters and descriptions','Viewing and search history stored in localStorage','Settings page and responsive layout','Asynchronous requests to an external API (fetch)'],'https://github.com/Matthew-Guba/JsFinal'],
 ['Home AI Server','Ubuntu, llama.cpp, Flask, CUPS, nginx','A 24/7 server on an old PC (i5-3570K, RX 470 4 GB, 8 GB DDR3). It gives friends a free AI chat, network printing and a landing page behind a public link.',['AI chat: llama.cpp on the GPU via Vulkan, Qwen3-4B Q4_K_M, about 34 tokens per second','Flask web printing: PDF, Word, Excel, PowerPoint, images and HEIC, copies, duplex, page ranges, 100 MB limit','HP LaserJet P1606dn over the network via CUPS and headless LibreOffice','Published through Tailscale Funnel behind nginx: rate limiting, internal paths closed, CUPS and SSH not exposed','Autostart with systemd, ufw, monitoring scripts, config backups','Key challenges solved: replaced AirLLM (needs CUDA) with llama.cpp on Vulkan for an AMD GPU; built llama.cpp for Vulkan (SPIR-V, glslang); troubleshot the server network (netplan, DHCP); moved the printer to another subnet and found the foo2zjs driver; fixed CUPS print queue freezes; fixed Tailscale Funnel publishing and a browser cache conflict','Runs on about 100–120 BYN of electricity per year; free for friends'],'https://github.com/Matthew-Guba/home-ai-server'],
 ['Home AI Chat','React, Node.js, Express, Docker','Web chat for the home AI server: React interface, Node.js layer, Qwen3-4B running in llama.cpp.',['The reply streams as it is generated (SSE), with a stop button','Protection for public access: per-IP and global rate limits, at most two concurrent generations, input validation','Optional token-based access','Chat history in the browser, responsive dark interface','Runs with Docker Compose using a multi-stage build'],'https://github.com/Matthew-Guba/home-ai-chat'],
 ['Coinflip','Go, chi, PostgreSQL, Docker','Backend for a heads-or-tails game with configurable RTP.',['REST API: bet, balance, history','Admin endpoints for changing RTP, protected by a token','Provably fair outcome generation based on server and client seeds','Runs with Docker Compose'],'https://github.com/Matthew-Guba/coinflip'],
@@ -237,7 +242,7 @@ var PEN=[
 var P=PRU;
 /* Ссылки проектов (ключ — имя репозитория). live — рабочий проект. Пустое поле — кнопка не показывается.
    Годовой проект «ШАГ»: добавьте его первой строкой в PRU и PEN и ключ сюда. */
-var LINKS={'home-ai-server':{live:'https://mat.taile19e43.ts.net/'},'home-ai-chat':{live:'https://mat.taile19e43.ts.net:8443/'},'coinflip':{live:''},'Termux':{live:''},'cubeRotation':{live:''},'personality-quiz':{live:''}};
+var LINKS={'JsFinal':{live:''},'home-ai-server':{live:'https://mat.taile19e43.ts.net/'},'home-ai-chat':{live:'https://mat.taile19e43.ts.net:8443/'},'coinflip':{live:''},'Termux':{live:''},'cubeRotation':{live:''},'personality-quiz':{live:''}};
 function lk(p){var k=LINKS[(p[4]||'').split('/').pop()]||{};
 function b(u,t,s){return u?'<a class="btn'+(s?' solid':'')+'" href="'+u+'" target="_blank" rel="noopener">'+t+'</a>':''}
 var h=b(k.live,U[LANG].live,1)+b(p[4],U[LANG].gh);
@@ -269,14 +274,14 @@ var EN={'Видео':'Video','Проекты':'Projects','Навыки':'Skills'
 'React, Angular, Vue и Node.js':'React, Angular, Vue and Node.js','Академия IT «ШАГ», курс 3, в процессе.':'IT Academy STEP, Module 3, in progress.',
 'Claude Academy (Anthropic): 6 курсов':'Claude Academy (Anthropic): 6 courses','Все завершены, список в блоке «Сертификаты» ниже.':'All completed; see the Certificates section below.',
 'HTML, CSS, JavaScript':'HTML, CSS, JavaScript','Академия IT «ШАГ», курс 2, завершён.':'IT Academy STEP, Module 2, completed.','Академия IT «ШАГ», курс 1, завершён.':'IT Academy STEP, Module 1, completed.',
-'Английский язык':'English','Занятия по индивидуальной программе.':'Private lessons on an individual program.',
+'Английский язык':'English','Занятия по индивидуальной программе.':'Private tutoring',
 'Давайте работать вместе':'Let’s work together',
 'Готов расти на реальных задачах в стажировке по Linux/DevOps или бэкенду. Доступность: 18 часов в неделю во второй половине дня, удалённо или в офисе в Минске.':'Fully ready to grow through real-world projects in a Linux/DevOps or backend internship. Availability: 18 hours/week in the afternoons, remote or on-site in Minsk.'};
 var TN=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nd;
 while(nd=w.nextNode()){var tt=nd.nodeValue.trim();if(tt&&EN[tt]!==undefined&&!nd.parentElement.closest('#list,#out,#role,#vid,#badges,.toast,script,style'))TN.push([nd,nd.nodeValue,tt])}
 
 /* LinkedIn: вставьте ссылку на профиль */
-var LINKEDIN='';if(LINKEDIN){var li=$('#li');li.href=LINKEDIN;li.hidden=false}
+var LINKEDIN='https://www.linkedin.com/in/matvei-h-57a90b451';if(LINKEDIN){var li=$('#li');li.href=LINKEDIN;li.hidden=false}
 
 /* video resume */
 function pick(x){return x&&typeof x==='object'?(x[LANG]||x.ru||x.en||''):(x||'')}
